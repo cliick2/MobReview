@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MobReview – Honest Phone Reviews</title>
+<meta name="claude:search" content="Landing page for MobReview, a fictional phone review site. Has a hero, a featured review with score bars and pros and cons, latest reviews with star ratings, how ratings work, a star-rating review form, FAQ and disclaimer. Looks like an editorial raspberry and charcoal tech review magazine.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7fa;--surface:#fff;--ink:#1a1a24;--muted:#5c5c6e;--line:#e1e1ea;--accent:#d6285a;--accent-ink:#fff;--star:#f5b301;--soft:#fde9ef;--ok:#17825a;
+--h:'DM Serif Display',Georgia,serif;--b:'Public Sans','Segoe UI',Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13131a;--surface:#1c1c26;--ink:#f1f1f6;--muted:#a8a8ba;--line:#33333f;--accent:#ff5b8a;--accent-ink:#2a0412;--soft:#2a1620;--ok:#4cd6a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13131a;--surface:#1c1c26;--ink:#f1f1f6;--muted:#a8a8ba;--line:#33333f;--accent:#ff5b8a;--accent-ink:#2a0412;--soft:#2a1620;--ok:#4cd6a0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--b)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:var(--h);font-weight:400;line-height:1.12;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,6.5vw,4.2rem)}
+h2{font-size:clamp(1.8rem,4vw,2.5rem)}
+h3{font-size:1.4rem}
+p{margin:0 0 1em}a{color:inherit}
+:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:400 1.7rem var(--h);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{color:var(--accent)}
+.logo i{color:var(--star);font-style:normal}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:700 1rem var(--b);padding:12px 26px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.hero{padding:56px 0 48px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+.lead{font-size:1.2rem;color:var(--muted);max-width:33em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.hero svg{width:100%;max-width:340px;margin:0 auto;display:block}
+.stars{color:var(--star);letter-spacing:2px;font-size:1.15rem;white-space:nowrap}
+section{padding:64px 0}
+.intro{max-width:40em;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p{color:var(--muted);margin:0}
+.prod{padding:0;overflow:hidden}
+.pic{background:var(--soft);padding:18px 0 8px}
+.pic svg{height:180px;width:100%;display:block}
+.body{padding:18px 24px 24px}
+.score{float:right;background:var(--ink);color:var(--bg);font:400 1.5rem var(--h);border-radius:12px;padding:2px 12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.feat{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:28px}
+.bar{margin:12px 0}
+.bar span{display:flex;justify-content:space-between;font-weight:500;font-size:.95rem}
+.bar div{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.pc h3{font:700 1rem var(--b);margin-bottom:6px}
+.pc ul{margin:0;padding-left:18px;color:var(--muted)}
+.pro h3{color:var(--ok)}.con h3{color:var(--accent)}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:58px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:22px;font:400 2rem/1 var(--h);color:var(--accent)}
+.rate{display:flex;gap:4px;margin:4px 0 6px}
+.rate button{background:none;border:0;font-size:2.2rem;line-height:1;color:var(--line);cursor:pointer;padding:0 2px}
+.rate button.on{color:var(--star)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{font:700 1.02rem var(--b);cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted)}
+form{display:grid;gap:14px}
+label,.lab{font-weight:700;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.note{min-height:1.5em;color:var(--ok);font-weight:700}
+.disc{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:22px 26px}
+.disc h2{font-size:1.5rem}.disc li{margin-bottom:8px;color:var(--muted)}
+footer{border-top:2px solid var(--ink);padding:30px 0;color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.hero .wrap,.split,.grid,.pc{grid-template-columns:1fr}nav ul{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ph" viewBox="0 0 120 240">
+<rect x="4" y="4" width="112" height="232" rx="24" fill="#1a1a24"/>
+<rect x="10" y="10" width="100" height="220" rx="19" fill="var(--c2)"/>
+<rect x="46" y="16" width="28" height="7" rx="3.5" fill="#1a1a24"/>
+<rect x="20" y="70" width="80" height="44" rx="12" fill="#fff" opacity=".3"/>
+<rect x="20" y="128" width="80" height="9" rx="4.5" fill="#fff" opacity=".6"/>
+<rect x="20" y="145" width="54" height="9" rx="4.5" fill="#fff" opacity=".4"/>
+<rect x="20" y="198" width="80" height="16" rx="8" fill="#fff" opacity=".3"/>
+</symbol></defs></svg>
+
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="#top"><i>★</i>Mob<b>Review</b></a>
+<ul><li><a href="#featured">Featured</a></li><li><a href="#latest">Latest</a></li><li><a href="#how">How we rate</a></li><li><a href="#faq">FAQ</a></li><li><a href="#write">Write a review</a></li></ul>
+<a class="btn" href="#latest">Read reviews</a>
+</nav></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Phone reviews that say what they mean.</h1>
+<p class="lead">MobReview gives you clear, fair and easy-to-read reviews of smartphones. We explain the good, the bad and who each phone is really for, so you can decide with confidence.</p>
+<div class="cta"><a class="btn" href="#featured">Read our top review</a><a class="btn alt" href="#write">Share your own</a></div>
+</div>
+<svg viewBox="0 0 340 330" role="img" aria-label="Illustration of a phone with a five-star rating">
+<circle cx="170" cy="165" r="135" fill="#d6285a" opacity=".16"/>
+<use href="#ph" x="100" y="15" width="140" height="280" style="--c2:#d6285a"/>
+<rect x="55" y="262" width="230" height="48" rx="24" fill="#fff" stroke="#1a1a24" stroke-width="3"/>
+<text x="170" y="295" text-anchor="middle" font-size="28" fill="#f5b301" letter-spacing="4">★★★★★</text>
+</svg>
+</div></div>
+
+<section id="featured"><div class="wrap split">
+<div>
+<h2>Featured review: Review One</h2>
+<div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+<p class="intro" style="margin-top:12px">Review One is a sample phone that tries to do the basics very well. It has a bright screen, a battery that easily lasts a day and a camera that is simple to use. It will not win every race, but it is calm, reliable and fair on price.</p>
+<p class="intro">Who is it for? People who want a dependable phone for calls, chats, maps and photos without paying flagship prices. Review details are sample content for this demo page.</p>
+</div>
+<div class="feat">
+<h3>Review One <span class="score">8.4</span></h3>
+<div class="bar"><span>Display<b>9.0</b></span><div><i style="width:90%"></i></div></div>
+<div class="bar"><span>Battery<b>8.8</b></span><div><i style="width:88%"></i></div></div>
+<div class="bar"><span>Camera<b>8.0</b></span><div><i style="width:80%"></i></div></div>
+<div class="bar"><span>Value<b>8.5</b></span><div><i style="width:85%"></i></div></div>
+<div class="pc">
+<div class="pro"><h3>What we like</h3><ul><li>Bright, smooth screen</li><li>Two-day battery</li><li>Clean software</li></ul></div>
+<div class="con"><h3>What could be better</h3><ul><li>Average low-light photos</li><li>No wireless charging</li></ul></div>
+</div>
+</div>
+</div></section>
+
+<section id="latest" style="background:var(--surface)"><div class="wrap">
+<h2>Latest reviews</h2>
+<p class="intro">Three more sample reviews. All ratings and prices are demo information.</p>
+<div class="grid">
+<div class="card prod"><div class="pic"><svg viewBox="0 0 120 240" role="img" aria-label="Review Lite"><use href="#ph" width="120" height="240" style="--c2:#17825a"/></svg></div><div class="body"><span class="score">7.9</span><h3>Review Lite</h3><div class="stars" aria-label="4 out of 5 stars">★★★★☆</div><p>A friendly budget phone that handles daily tasks without fuss.</p></div></div>
+<div class="card prod"><div class="pic"><svg viewBox="0 0 120 240" role="img" aria-label="Review Pro"><use href="#ph" width="120" height="240" style="--c2:#3b5bdb"/></svg></div><div class="body"><span class="score">9.0</span><h3>Review Pro</h3><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Fast, polished and great in low light. A strong all-rounder.</p></div></div>
+<div class="card prod"><div class="pic"><svg viewBox="0 0 120 240" role="img" aria-label="Review Flip"><use href="#ph" width="120" height="240" style="--c2:#e8890c"/></svg></div><div class="body"><span class="score">7.2</span><h3>Review Flip</h3><div class="stars" aria-label="3.5 out of 5 stars">★★★½☆</div><p>A fun, compact design with a few trade-offs in battery life.</p></div></div>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<h2>How we rate phones</h2>
+<p class="intro">Every review follows the same simple method, so scores are easy to compare.</p>
+<div class="grid steps">
+<div class="card"><h3>We use it daily</h3><p>Each phone is used for calls, messages, maps, video and photos, just like you would.</p></div>
+<div class="card"><h3>We score what matters</h3><p>Display, battery, camera and value each get a score out of 10, then we average them.</p></div>
+<div class="card"><h3>We explain clearly</h3><p>You get pros, cons and a simple note on who should buy the phone and who should not.</p></div>
+</div></div></section>
+
+<section id="faq" style="background:var(--surface)"><div class="wrap">
+<h2>Frequently asked questions</h2>
+<details><summary>Are MobReview ratings independent?</summary><p>In this demo, all reviews are samples. A real review site should clearly explain how it tests phones and how it earns money.</p></details>
+<details><summary>Do you sell phones?</summary><p>No. MobReview only shares reviews. Please buy from an official seller you trust.</p></details>
+<details><summary>Can I submit my own review?</summary><p>Yes. Use the form below to give a star rating and write a few words about your phone.</p></details>
+<details><summary>How often are reviews updated?</summary><p>Phones change with software updates, so a real site would revisit reviews from time to time.</p></details>
+</div></section>
+
+<section id="write"><div class="wrap split">
+<div><h2>Write a review</h2><p class="intro">Own a phone you love, or one you do not? Tell other readers what it is really like. Tap the stars to give your rating.</p></div>
+<form onsubmit="return false">
+<div class="lab">Your rating<div class="rate" id="rt" role="group" aria-label="Star rating"><button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button></div><span id="rl" style="font-weight:500;color:var(--muted)">Tap a star to rate</span></div>
+<label>Your name<input id="n" type="text" autocomplete="name" placeholder="Your name"></label>
+<label>Your review<textarea id="m" rows="4" placeholder="What do you like or dislike?"></textarea></label>
+<button class="btn" type="button" id="s">Submit review</button>
+<div class="note" id="o" role="status"></div>
+</form>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="disc" id="disclaimer">
+<h2>Disclaimer</h2>
+<ul>
+<li>This is a demonstration page. MobReview as shown here is a sample brand, and its phones, ratings, prices and reviews are illustrative only.</li>
+<li>Reviews express opinions and are not professional or financial advice. Please do your own research and confirm all details with an official seller before buying.</li>
+<li>Prices, features and availability may change without notice.</li>
+<li>Illustrations are simplified drawings and may differ from real products.</li>
+<li>The review form does not send data anywhere. Please do not enter sensitive personal information.</li>
+<li>All brand and product names mentioned belong to their respective owners. This page does not promote any illegal or harmful activity.</li>
+</ul>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">© 2026 MobReview. All rights reserved. Sample page for demonstration purposes.</div></footer>
+
+<script>
+(function(){
+var r=0,bs=document.querySelectorAll('#rt button'),t=['Poor','Fair','Good','Very good','Excellent'];
+bs.forEach(function(b,i){b.onclick=function(){r=i+1;
+bs.forEach(function(x,j){x.className=j<r?'on':''});
+document.getElementById('rl').textContent=r+' out of 5: '+t[i];};});
+document.getElementById('s').onclick=function(){
+var n=document.getElementById('n').value.trim(),m=document.getElementById('m').value.trim(),o=document.getElementById('o');
+if(!r||!n||!m){o.style.color='var(--accent)';o.textContent='Please add a rating, your name and a few words.';return;}
+o.style.color='var(--ok)';o.textContent='Thank you, '+n+'. This is a demo form, so your review was not sent.';};
+})();
+</script>
+
+<script id="viewer">
+(function(){
+var c=document.documentElement.cloneNode(true);
+c.querySelector('#viewer').remove();
+var src='<!DOCTYPE html>\n'+c.outerHTML;
+var st=document.createElement('style');
+st.textContent='body{padding-bottom:80px}#vt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:4px;background:var(--ink);padding:5px;border-radius:999px;box-shadow:0 6px 24px rgba(0,0,0,.3)}#vt button{font:700 .95rem var(--b);border:0;border-radius:999px;padding:10px 20px;cursor:pointer;background:transparent;color:var(--bg)}#vt button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}#cv{padding:24px 0 20px}#cv pre{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto;max-height:75vh;font:13px/1.5 Consolas,Menlo,monospace;white-space:pre}#cv .cb{margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}';
+document.head.appendChild(st);
+var cv=document.createElement('div');cv.id='cv';cv.hidden=true;
+cv.innerHTML='<div class="wrap"><h2>Page code</h2><p class="intro">This is the clean page code. It does not include this Page / Both / Code bar.</p><div class="cb"><button class="btn" id="cp" type="button">Copy code</button><span class="note" id="cn" role="status"></span></div><pre id="cc" tabindex="0"></pre></div>';
+document.body.insertBefore(cv,document.querySelector('footer'));
+document.getElementById('cc').textContent=src;
+var vt=document.createElement('div');vt.id='vt';
+vt.innerHTML='<button type="button" id="bp" aria-pressed="true">Page</button><button type="button" id="bb" aria-pressed="false">Both</button><button type="button" id="bc" aria-pressed="false">Code</button>';
+document.body.appendChild(vt);
+function show(m){
+['header','main'].forEach(function(s){document.querySelector(s).hidden=(m=='c');});
+cv.hidden=(m=='p');
+['p','b','c'].forEach(function(k){document.getElementById('b'+k).setAttribute('aria-pressed',String(k==m));});
+window.scrollTo(0,0);}
+document.getElementById('bp').onclick=function(){show('p')};
+document.getElementById('bb').onclick=function(){show('b')};
+document.getElementById('bc').onclick=function(){show('c')};
+document.getElementById('cp').onclick=function(){
+var n=document.getElementById('cn');
+try{var t=document.createElement('textarea');t.value=src;t.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(t);t.select();var ok=document.execCommand('copy');document.body.removeChild(t);if(ok){n.textContent='Code copied.'}else{fail()}}catch(e){fail()}
+function fail(){var r=document.createRange();r.selectNodeContents(document.getElementById('cc'));var s=getSelection();s.removeAllRanges();s.addRange(r);n.textContent='Code selected. Use Copy on your device.';}};
+})();
+</script>
+</body>
+</html>
